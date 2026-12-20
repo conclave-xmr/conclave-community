@@ -1,32 +1,42 @@
 # Conclave Community
 
+Conclave is an open-source coordinator for shared Monero wallets. It lets a
+group review and sign payments from separate devices, even when the signers
+are online at different times. Each participant runs a local Monero wallet.
+No Conclave account or hosted service is required.
+
+Imagine a treasury with three signers and a two-signature spending rule.
+One signer proposes a payment. A second can come online later, check the
+recipient, amount and fee against their own wallet, and approve it. Conclave
+coordinates the signing steps and submits the transaction once the wallet
+has collected enough signatures. The third signer can stay offline.
+
 > [!WARNING]
-> **Experimental software.** Independent security review is pending. Do not use real funds.
-> Start with the [isolated regtest](docs/regtest.md). The default configuration targets
-> mainnet. Use a disposable configuration and matching test network wallet and node.
+> **Experimental. Do not use real funds.** Conclave enables a multisig feature
+> that [Monero v0.18.5.5](https://github.com/monero-project/monero/blob/v0.18.5.5/src/wallet/wallet_rpc_server.cpp#L73)
+> marks experimental. Funds could become inaccessible or be stolen. Independent
+> review of Conclave is pending. The default configuration targets mainnet.
+> Start with the [isolated regtest](docs/regtest.md).
 
-Community includes the coordinator, CLI, local web console, offline signing tools,
-simulator and self-hosted relay. No subscription, vendor account or commercial server
-is required. See [service boundaries](docs/services.md) and [contributing](CONTRIBUTING.md).
+## How it works
 
-> **Asynchronous, zero-knowledge, non-custodial $M$-of-$N$ multisig coordinator for Monero (XMR).**
+- **Set up a vault.** Choose how many signatures a payment requires. Confirm the
+  verification words and full vault address with every participant over a
+  separate, authenticated channel.
+- **Review locally.** Use the command line or local web console.
+  Each signer’s wallet decodes the proposed transaction so the coordinator can
+  check recipients, amounts, fees and change before signing.
+- **Exchange encrypted messages.** Signers can use Nostr relays over Tor or
+  [host their own relay](docs/relay.md). Relay operators can observe some
+  [delivery metadata](docs/services.md).
+- **Keep a signing device offline.** Transfer signed messages using
+  [files or animated QR codes](docs/airgap.md). An online participant can
+  broadcast the completed payment.
+- **Inspect local activity.** Run `cv status` and `cv audit` to check progress
+  and identify wallet operations that stopped with an uncertain outcome.
 
-Conclave makes shared Monero vaults—personal `2-of-3` cold savings, `M-of-N` collective treasuries, trustless P2P escrow, and inheritance setups—as seamless as Safe on Ethereum or Nunchuk on Bitcoin, without introducing a central server or holding spend keys.
-
-It pairs a deterministic local coordinator (`conclave` / `cv`) driving isolated `monero-wallet-rpc` instances with end-to-end encrypted, metadata-shielded **Nostr NIP-59 Gift Wrap** mailboxes over **Tor (`socks5h`)**, an optional self-hosted `.onion` relay (`conclave-relay`), and offline **`.cvmsg` / animated QR** air-gap signing.
-
----
-
-## Key Architectural Highlights
-
-- **Strictly Non-Custodial (`INV-NON-CUSTODIAL`):** `conclave` never touches raw Monero spend keys; each vault runs an isolated loopback `monero-wallet-rpc` instance with `0600` ephemeral credentials.
-- **Independent Local Verification (`INV-ZERO-TRUST-VERIFY`):** Before displaying or signing any transaction, every co-signer's node independently decodes the `multisig_txset` via `describe_transfer` on its own wallet—verifying recipients, amounts, fees, vault change ownership, and `unlock_time == 0`.
-- **One-Click Async Approvals + Automatic Signing Baton (`INV-SIGN-ONCE`):** Co-signers click **Approve** (`cv approve`) whenever they come online. Conclave records a cryptographically pinned `LocalApprovalIntent` and automatically routes Monero's sequential `sign_multisig` baton in the background—re-verifying `describe_transfer` and enforcing a durable write-ahead single-sign guard before signing and broadcasting at threshold $M$.
-- **Zero-Friction Post-Spend Resync:** Automatically exchanges `export_multisig_info` / `import_multisig_info` partial key images after every spend so change outputs are immediately spendable in the next epoch.
-- **Metadata-Shielded Transport (`INV-METADATA-SHIELD`):** Per-vault unlinkable keys, size-bucketed `XChaCha20-Poly1305` inner frames, NIP-59 Gift Wraps with ±48h randomized timestamps, and fail-closed Tor SOCKS5h stream isolation.
-- **FCMP++-Ready (`INV-FCMP-READY`):** All wallet cryptography crosses the `WalletBackend` trait, isolating current CLSAG sequential multisig from upcoming Monero FCMP++ / threshold upgrades.
-
----
+See the [architecture](specs/01-architecture.md), [release readiness checklist](docs/readiness.md)
+and [contribution guide](CONTRIBUTING.md).
 
 ## Repository Layout
 
