@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/symbol.png" />
+    <img src="assets/brand/conclave-community.png" width="240" alt="Conclave Community" />
+  </picture>
+</p>
+
 # Conclave Community
 
 Conclave is an open-source coordinator for shared Monero wallets. It lets a
