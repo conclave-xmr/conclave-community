@@ -1,5 +1,7 @@
 # Release readiness
 
+See the [roadmap](../ROADMAP.md) for the planned release sequence.
+
 This is a proposed checklist for a stable release. Record the commit, supported
 platforms, wallet version and evidence for each item before marking it complete.
 

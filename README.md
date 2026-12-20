@@ -35,7 +35,7 @@ has collected enough signatures. The third signer can stay offline.
 - **Inspect local activity.** Run `cv status` and `cv audit` to check progress
   and identify wallet operations that stopped with an uncertain outcome.
 
-See the [architecture](specs/01-architecture.md), [release readiness checklist](docs/readiness.md)
+See the [roadmap](ROADMAP.md), [architecture](specs/01-architecture.md), [release readiness checklist](docs/readiness.md)
 and [contribution guide](CONTRIBUTING.md).
 
 ## Repository Layout
