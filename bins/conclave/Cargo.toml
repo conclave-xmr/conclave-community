@@ -1,0 +1,63 @@
+[package]
+name = "conclave"
+description = "Conclave non-custodial asynchronous M-of-N Monero multisig daemon, CLI (cv), and local Web UI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+default-run = "conclave"
+
+[[bin]]
+name = "conclave"
+path = "src/main.rs"
+
+[[bin]]
+name = "cv"
+path = "src/bin/cv.rs"
+
+[features]
+web = ["dep:axum", "dep:rust-embed", "dep:subtle", "rustix/process"]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json"], optional = true }
+rust-embed = { version = "8", features = ["debug-embed"], optional = true }
+subtle = { workspace = true, optional = true }
+conclave-core.workspace = true
+conclave-crypto.workspace = true
+conclave-store.workspace = true
+conclave-wallet.workspace = true
+conclave-transport.workspace = true
+conclave-airgap.workspace = true
+
+blake3.workspace = true
+ciborium.workspace = true
+clap.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+libc.workspace = true
+tempfile.workspace = true
+quircs.workspace = true
+rustix.workspace = true
+qrcode.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tiny-keccak.workspace = true
+tokio.workspace = true
+toml.workspace = true
+url.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+redb.workspace = true
+rustix = { workspace = true, features = ["pty", "process"] }
+tokio = { workspace = true, features = ["test-util"] }
+conclave-sim.workspace = true
+futures-util.workspace = true
+nostr.workspace = true
+tokio-tungstenite.workspace = true
+
+[lints]
+workspace = true

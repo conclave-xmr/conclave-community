@@ -1,0 +1,37 @@
+# Rust / Cargo build artifacts
+/target/
+**/*.rs.bk
+
+# Local development & runtime data (never commit keys, wallets, or DBs)
+/.conclave-dev/
+*.redb
+*.redb.lock
+*.keys
+*.cvmsg
+*.sock
+*.cookie
+*.pid
+
+# OS & editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local worktrees, plans and notes
+/.worktrees
+/.superpowers
+/docs/superpowers/
+/idee.md
+
+# Web build outputs
+/web/node_modules/
+/web/dist/
+
+# Local credentials
+.env
+.env.*
+*.pem
+*.key
+ui_session.token

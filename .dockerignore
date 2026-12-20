@@ -1,0 +1,13 @@
+**
+!Cargo.toml
+!Cargo.lock
+!crates/*/Cargo.toml
+!crates/*/src/**/*.rs
+!crates/*/tests/**/*.rs
+!bins/*/Cargo.toml
+!bins/*/src/**/*.rs
+!bins/*/tests/**/*.rs
+!config/config.example.toml
+!tests/regtest/*.py
+!tests/regtest/monero.lock
+!tests/regtest/run.sh

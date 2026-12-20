@@ -1,0 +1,28 @@
+x-runtime: &runtime
+  platform: linux/amd64
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pull_policy: never
+services:
+  client:
+    <<: *runtime
+    profiles: [client]
+    image: ghcr.io/conclave-xmr/conclave:local
+    build: {context: .., dockerfile: release/Dockerfile, target: client}
+    volumes: [client:/data]
+  relay:
+    <<: *runtime
+    image: ghcr.io/conclave-xmr/conclave-relay:local
+    build: {context: .., dockerfile: release/Dockerfile, target: relay}
+    volumes: [relay:/data]
+  tor:
+    <<: *runtime
+    profiles: [onion]
+    network_mode: service:relay
+    build: {context: .., dockerfile: release/Dockerfile, target: tor}
+    volumes: [tor:/data]
+volumes:
+  client:
+  relay:
+  tor:

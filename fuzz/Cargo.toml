@@ -1,0 +1,50 @@
+[workspace]
+
+[package]
+name = "conclave-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+conclave-core = { path = "../crates/conclave-core" }
+conclave-crypto = { path = "../crates/conclave-crypto", features = ["format-tests"] }
+conclave-wallet = { path = "../crates/conclave-wallet" }
+conclave-airgap = { path = "../crates/conclave-airgap" }
+serde_json = "1"
+libfuzzer-sys = "0.4"
+
+[dev-dependencies]
+ed25519-dalek = "2"
+zstd = "0.13"
+
+[[bin]]
+name = "frame"
+path = "fuzz_targets/frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cvmsg"
+path = "fuzz_targets/cvmsg.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "invite"
+path = "fuzz_targets/invite.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "describe_transfer"
+path = "fuzz_targets/describe_transfer.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,59 @@
+# Conclave (`conclave` / `cv`) — Reference Configuration
+# Copy to `~/.config/conclave/config.toml` (permissions 0600 recommended).
+
+[general]
+# Default Monero network for new vaults: "mainnet" | "stagenet" | "testnet"
+network = "mainnet"
+# Override local encrypted data directory (default: ~/.local/share/conclave)
+# data_dir = "/home/user/.local/share/conclave"
+# Structured log verbosity: "error" | "warn" | "info" | "debug" | "trace"
+log_level = "info"
+
+[network.tor]
+# Routing policy:
+# - "required" (default): fail closed if SOCKS5 Tor proxy is unreachable; never leak clearnet IP
+# - "preferred": try Tor first, fall back to direct only for non-.onion relays (NOT recommended)
+# - "disabled": direct connection (only for isolated local regtest / development)
+mode = "required"
+# Use socks5h:// so DNS resolution is also performed over Tor, preventing DNS leaks.
+# Default Tor daemon port is 9050; Tor Browser uses socks5h://127.0.0.1:9150.
+socks5_proxy = "socks5h://127.0.0.1:9050"
+
+[transport.nostr]
+# Redundant Nostr relays used as zero-knowledge asynchronous mailboxes (NIP-59 Gift Wrap).
+# Both wss:// clearnet relays (routed through Tor SOCKS5) and ws://*.onion relays are supported.
+relays = [
+    "wss://nos.lol",
+    "wss://relay.damus.io",
+    "wss://relay.primal.net",
+]
+# Minimum number of relays that must acknowledge an outbound frame before marking it published.
+min_write_quorum = 2
+# Poll / subscription reconnect base backoff in milliseconds.
+reconnect_backoff_ms = 1500
+
+[wallet]
+# Path to the `monero-wallet-rpc` binary managed locally by Conclave.
+monero_wallet_rpc_bin = "monero-wallet-rpc"
+# Upstream Monero daemon (`monerod`) endpoint used by managed vault wallet instances.
+daemon_address = "http://127.0.0.1:18081"
+# Set to true only when connected to your own local full node.
+trusted_daemon = true
+# Route `monero-wallet-rpc` -> `monerod` traffic through Tor when using a remote/onion node.
+# daemon_socks5_proxy = "127.0.0.1:9050"
+
+[coordinator]
+# Exclusive signing baton lease duration in seconds before fallback slot rotation engages.
+baton_lease_secs = 120
+# Fallback deterministic time-slot window in seconds when no explicit lease is active.
+baton_fallback_slot_secs = 60
+# Clock-skew guard margin in seconds at slot boundaries to uphold INV-SIGN-ONCE.
+clock_skew_guard_secs = 10
+# Automatically export & publish fresh partial key images (`export_multisig_info`) after spends.
+auto_sync_post_spend = true
+
+[ui]
+# Bind address for the embedded local Web UI. MUST remain a loopback address (127.0.0.1 or ::1).
+listen_addr = "127.0.0.1:7447"
+# Automatically open default browser when running `cv ui`.
+open_browser = false

@@ -1,0 +1,29 @@
+[package]
+name = "conclave-sim"
+description = "Deterministic multi-participant chaos network and mock wallet simulator for Conclave"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+conclave-core = { workspace = true, features = ["simulation"] }
+conclave-crypto.workspace = true
+conclave-store.workspace = true
+conclave-wallet = { workspace = true, features = ["simulation"] }
+conclave-transport.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+tokio.workspace = true
+serde.workspace = true
+ciborium.workspace = true
+blake3.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

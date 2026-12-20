@@ -1,0 +1,33 @@
+[package]
+name = "conclave-transport"
+description = "Decentralized asynchronous mailbox transport over Nostr NIP-59 Gift Wrap and Tor SOCKS5"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+conclave-core.workspace = true
+conclave-crypto.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+nostr.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+rand.workspace = true
+zeroize.workspace = true
+hex.workspace = true
+blake3.workspace = true
+ciborium.workspace = true
+url.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+rustls.workspace = true
+rustls-pki-types.workspace = true
+tokio-rustls.workspace = true
+webpki-roots.workspace = true
+
+[lints]
+workspace = true

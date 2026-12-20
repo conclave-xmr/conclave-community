@@ -1,0 +1,21 @@
+[package]
+name = "conclave-core"
+description = "Deterministic, I/O-free M-of-N Monero multisig vault & spend-epoch state machine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+ciborium.workspace = true
+blake3.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+simulation = []

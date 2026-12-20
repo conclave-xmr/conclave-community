@@ -1,0 +1,6 @@
+DataDirectory /data/tor
+SocksPort 0
+HiddenServiceDir /data/onion
+HiddenServiceVersion 3
+HiddenServicePort 7448 127.0.0.1:7448
+Log notice stdout

@@ -1,0 +1,90 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/conclave-core",
+    "crates/conclave-crypto",
+    "crates/conclave-store",
+    "crates/conclave-wallet",
+    "crates/conclave-transport",
+    "crates/conclave-airgap",
+    "crates/conclave-sim",
+    "bins/conclave",
+    "bins/conclave-relay",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/conclave-xmr/conclave-community"
+homepage = "https://github.com/conclave-xmr/conclave-community"
+authors = ["Conclave Contributors"]
+
+[workspace.dependencies]
+conclave-core = { path = "crates/conclave-core", version = "0.1.0" }
+conclave-crypto = { path = "crates/conclave-crypto", version = "0.1.0" }
+conclave-store = { path = "crates/conclave-store", version = "0.1.0" }
+conclave-wallet = { path = "crates/conclave-wallet", version = "0.1.0" }
+conclave-transport = { path = "crates/conclave-transport", version = "0.1.0" }
+conclave-airgap = { path = "crates/conclave-airgap", version = "0.1.0" }
+conclave-sim = { path = "crates/conclave-sim", version = "0.1.0" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ciborium = "0.2"
+crc = "3"
+minicbor = { version = "2", features = ["alloc"] }
+ur = "0.5.2"
+blake3 = "1"
+thiserror = "2"
+ed25519-dalek = { version = "2", features = ["rand_core", "zeroize"] }
+x25519-dalek = { version = "2", features = ["static_secrets", "zeroize"] }
+chacha20poly1305 = "0.10"
+zstd = "0.13"
+bech32 = "0.11"
+base64 = "0.22"
+url = "2"
+zeroize = { version = "1", features = ["derive"] }
+argon2 = "0.5"
+redb = "2"
+fd-lock = "4"
+rand = "0.8"
+rand_chacha = "0.3"
+tokio = { version = "1", features = ["full"] }
+proptest = "1"
+tempfile = "3"
+libc = "0.2"
+subtle = "2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+md-5 = "0.10"
+hex = "0.4"
+nostr = { version = "0.45", default-features = false, features = ["std", "os-rng", "nip44", "nip59"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+clap = { version = "4", features = ["derive"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "1"
+toml = "0.8"
+quircs = "0.10"
+rustix = { version = "1", features = ["termios"] }
+qrcode = { version = "0.15", default-features = false }
+tiny-keccak = { version = "2", features = ["keccak"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "allow"
+
+# Keep the 1,000-case chaos gate practical while retaining test assertions and overflow checks.
+[profile.test]
+opt-level = 2

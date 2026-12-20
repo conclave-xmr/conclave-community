@@ -1,0 +1,32 @@
+[package]
+name = "conclave-crypto"
+description = "Room invite derivation, member identity keys, and authenticated Conclave inner frames"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+conclave-core.workspace = true
+blake3.workspace = true
+ed25519-dalek.workspace = true
+x25519-dalek.workspace = true
+chacha20poly1305.workspace = true
+zstd.workspace = true
+bech32.workspace = true
+base64.workspace = true
+url.workspace = true
+zeroize.workspace = true
+rand.workspace = true
+ciborium.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+subtle.workspace = true
+nostr.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+format-tests = []

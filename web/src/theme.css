@@ -1,0 +1,9 @@
+[data-astryx-theme="neutral"] {
+  --color-background-body: #121312;
+  --color-background-surface: var(--color-background-body);
+  --color-text-accent: var(--color-accent);
+  --color-icon-accent: var(--color-accent);
+  --color-background-card: #1C1C1C;
+  --color-accent: #12FF80;
+  --color-on-accent: #121312;
+}

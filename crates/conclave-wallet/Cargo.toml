@@ -1,0 +1,29 @@
+[package]
+name = "conclave-wallet"
+description = "FCMP++-ready WalletBackend trait, isolated monero-wallet-rpc driver, and zero-trust transfer verifier"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+conclave-core.workspace = true
+blake3.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+md-5.workspace = true
+hex.workspace = true
+tokio.workspace = true
+zeroize.workspace = true
+rand.workspace = true
+url.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+simulation = []
